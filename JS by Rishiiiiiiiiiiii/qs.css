@@ -1,0 +1,49 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f2f2f2;
+}
+
+.one {
+    padding: 20px;
+    border-radius: 10px;
+    background-color: white;
+    width: 300px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+
+
+.image img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#check {
+    padding: 10px;
+    width: 100%;
+    border: none;
+    background: black;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+#check:hover {
+    background: rgb(60, 60, 60);
+}
+
+#check:disabled {
+    background: gray;
+}
+
+.month label {
+    display: block;
+    margin-top: 10px;
+}
