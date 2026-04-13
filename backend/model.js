@@ -38,3 +38,14 @@ function detectFakeNews(text) {
 }
 
 module.exports = { detectFakeNews };
+
+const mongoose = require("mongoose");
+
+const NewsSchema = new mongoose.Schema({
+  text: String,
+  prediction: String,
+  confidence: Number,
+  date: { type: Date, default: Date.now },
+});
+
+module.exports = mongoose.model("News", NewsSchema);

@@ -1,27 +1,19 @@
-const express = require("express");
-const cors = require("cors");
-const bodyParser = require("body-parser");
-const { detectFakeNews } = require("./model");
+import express from 'express';
+import dotenv from 'dotenv';
+import cors from 'cors';
+import connectDB from './src/config/db.js';
+import newsRoutes from './src/routes/newsRouters.js';
+import authRoutes from './src/routes/auth.js';   // ← add this
+
+dotenv.config();
+connectDB();
 
 const app = express();
-
 app.use(cors());
-app.use(bodyParser.json());
+app.use(express.json());
 
-app.post("/predict", async (req, res) => {
+app.use('/api/news', newsRoutes);
+app.use('/api/auth', authRoutes);               // ← add this
 
-  const text = req.body.text;
-
-  const result = await detectFakeNews(text);
-
-  res.json(result);
-
-});
-
-app.listen(5000, () => {
-    console.log("Server running on port 5000");
-});
-
-app.get("/", (req, res) => {
-  res.send("Fake News Detection API is running 🚀");
-});
+const PORT = process.env.PORT || 5002;
+app.listen(PORT, () => console.log(`Server running on port ${PORT} 🚀`));
